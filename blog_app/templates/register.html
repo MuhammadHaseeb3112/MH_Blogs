@@ -1,0 +1,24 @@
+{% extends './base/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1 class="mt-4" style="text-align: center;">Sign Up</h1>
+<hr>
+
+
+{% load crispy_forms_tags %}
+<form action="{% url 'register' %}" method="POST" style="width: 450px; margin: auto;">
+    {% csrf_token %}
+    {{ form | crispy}}
+    <center>
+        <input class="w-100 p-2 mt-1 mb-3 btn-warning text-center" type="submit" value=" Register" style="font-size: 20px; font-weight: bold;">
+    </center>
+</form>
+
+<div class="text-center mb-2">
+    <span>Already have an account?</span>  
+    <strong> <a class="mb-2" style="text-decoration: underline; color: #ffbf00; font-weight: bold;" href="{% url 'login' %}">Login</a></strong>
+</div>
+
+{% endblock %}

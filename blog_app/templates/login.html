@@ -1,0 +1,55 @@
+{% extends './base/base.html' %}
+{% load static %}
+{% load socialaccount %}
+
+{% block content %}
+
+<h1 class="mt-2 text-center">Login</h1>
+<hr>
+
+{% load crispy_forms_tags %}
+
+<div style="
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f9f9f9;
+">
+    <a href="{% provider_login_url 'google' %}" style="text-decoration: none;">
+        <button style="
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 70px;
+            margin: 10px 0px;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 16px;
+            color: #555;
+            cursor: pointer;
+            transition: background 0.3s;
+        " onmouseover="this.style.backgroundColor='#f1f1f1'" onmouseout="this.style.backgroundColor='#ffffff'">
+            <img src="https://playtht-website-assets.s3.amazonaws.com/img/brand/google.svg" alt="Google logo" style="width: 20px; height: 20px;" />
+            Sign in with Google
+        </button>
+     </a>
+ </div>       
+
+
+<form action="{% url 'login' %}" method="POST" style="width: 300px; margin: auto;">
+    {% csrf_token %}
+    {{form | crispy}}
+    <center>
+        <input type="submit" value="Login" class="btn w-100 p-2 btn-warning " style="font-size: 20px; font-weight: bold;">
+    </center>
+</form>
+
+<div class="text-center mb-3 pt-3">
+    <span>If you don't have an account!</span><a class="m-2" style="text-decoration: underline; color: #ffc107; font-weight: bold;"
+        href="{% url 'register' %}">Register</a>
+</div>
+
+
+{% endblock %}

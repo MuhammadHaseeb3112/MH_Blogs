@@ -1,0 +1,26 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h3 class="text-uppercase text-warning" , style="letter-spacing: 3px;">Searh by - {{keyword}}</h3>
+    <main role="main" class="container p-0">
+        <div class="row">
+            <div class="col-md-12 blog-main">
+                {% if blogs %}
+                {% for blog in blogs %}
+                <div class="card border-0">
+                    <div class="card-body">
+                        <h3> <a href="{% url 'blogs' blog.slug %}">{{ blog.title }}</a></h3>
+                        <small class="mb-1 text-muted">{{blog.created_at | timesince}} ago | {{blog.author}}</small>
+                        <p class="card-text">{{blog.short_description | truncatewords:30 }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <h3 style="margin-top: 20px; padding-top: 8px; padding-bottom: 10px; " class=" text-center">No blogs found for &nbsp; "{{ keyword }}"</h3>
+                {% endif %}
+            </div>
+    </main><!-- /.container -->
+</div>
+{% endblock %}
