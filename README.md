@@ -1,4 +1,4 @@
-# 🚀 Advanced Django Blog Management System
+# 🚀 MH Blog Management System
 
 <div align="center">
 
