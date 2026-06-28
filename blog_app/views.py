@@ -74,8 +74,9 @@ def register(request):
       form = RegistrationForm(request.POST)
       # print(form)
       if form.is_valid():
-         form.save()
-         return redirect ('home')
+            user = form.save()
+            auth.login(request, user)
+            return redirect ('home')
 
    else:
       form = RegistrationForm()

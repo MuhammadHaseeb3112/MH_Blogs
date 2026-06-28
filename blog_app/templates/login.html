@@ -20,7 +20,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 70px;
+            padding: 12px 120px;
             margin: 10px 0px;
             background-color: #ffffff;
             border: 1px solid #ddd;
@@ -31,14 +31,14 @@
             cursor: pointer;
             transition: background 0.3s;
         " onmouseover="this.style.backgroundColor='#f1f1f1'" onmouseout="this.style.backgroundColor='#ffffff'">
-            <img src="https://playtht-website-assets.s3.amazonaws.com/img/brand/google.svg" alt="Google logo" style="width: 20px; height: 20px;" />
+            <img src="{% static 'images/Google.svg' %}" alt="Google logo" style="width: 20px; height: 30px;" />
             Sign in with Google
         </button>
      </a>
  </div>       
 
 
-<form action="{% url 'login' %}" method="POST" style="width: 300px; margin: auto;">
+<form action="{% url 'login' %}" method="POST" style="width: 400px; margin: auto;">
     {% csrf_token %}
     {{form | crispy}}
     <center>
